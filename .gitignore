@@ -35,14 +35,3 @@ wbc/pass/build/
 wbc/build/
 *.prot
 __pycache__/
-
-# Corpus OSS sources (downloaded, untracked) — moved under tests/
-tests/cJSON/
-tests/jq/
-tests/lua/
-tests/lz4/
-tests/mimalloc/
-tests/sqlite/
-tests/tinycc/
-tests/toybox/
-tests/zlib/

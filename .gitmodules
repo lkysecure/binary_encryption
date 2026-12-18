@@ -1,0 +1,27 @@
+[submodule "tests/cJSON"]
+	path = tests/cJSON
+	url = https://github.com/DaveGamble/cJSON
+[submodule "tests/jq"]
+	path = tests/jq
+	url = https://github.com/jqlang/jq
+[submodule "tests/lua"]
+	path = tests/lua
+	url = https://github.com/lua/lua
+[submodule "tests/lz4"]
+	path = tests/lz4
+	url = https://github.com/lz4/lz4
+[submodule "tests/mimalloc"]
+	path = tests/mimalloc
+	url = https://github.com/microsoft/mimalloc
+[submodule "tests/sqlite"]
+	path = tests/sqlite
+	url = https://github.com/sqlite/sqlite
+[submodule "tests/tinycc"]
+	path = tests/tinycc
+	url = https://github.com/TinyCC/tinycc
+[submodule "tests/toybox"]
+	path = tests/toybox
+	url = https://github.com/landley/toybox
+[submodule "tests/zlib"]
+	path = tests/zlib
+	url = https://github.com/madler/zlib
