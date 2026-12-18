@@ -1,0 +1,18 @@
+# wbc corpus target: cJSON (DaveGamble/cJSON), test exe cJSON_test (from test.c).
+# Source UNMODIFIED. Core library functions, out-of-line at -O2 (verified via nm on
+# a plain clang -O2 build) and all exercised by running cJSON_test, which builds a
+# tree, serializes it and tears it down:
+#   cJSON_CreateObject      - object node allocation (tree construction)
+#   cJSON_CreateArray       - array node allocation (tree construction)
+#   cJSON_AddItemToObject   - attach child to object (tree construction)
+#   cJSON_Print             - serialize tree to formatted JSON text
+#   cJSON_PrintPreallocated - serialize into a caller buffer (print path variant)
+#   cJSON_Delete            - recursive tree teardown
+targets:
+  functions:
+    - cJSON_CreateObject
+    - cJSON_CreateArray
+    - cJSON_AddItemToObject
+    - cJSON_Print
+    - cJSON_PrintPreallocated
+    - cJSON_Delete

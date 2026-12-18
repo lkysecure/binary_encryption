@@ -1,0 +1,9 @@
+# spike build artifacts
+self_decrypt
+sd_plain
+two_tu
+*.o
+*.so
+*.bin
+plog
+ctor.err

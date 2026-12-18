@@ -1,0 +1,17 @@
+# wbc corpus target: mimalloc (microsoft/mimalloc), test exe mimalloc-test-api.
+# Source UNMODIFIED. Statically links libmimalloc-static.a.
+# Core out-of-line allocator entry points (verified present via nm on a plain
+# clang -O2 build) and all exercised by the API test suite (malloc-zero, calloc0,
+# realloc-null, zalloc-csize-large, free_small*, etc.):
+#   mi_malloc   - primary allocation entry
+#   mi_free     - deallocation entry
+#   mi_calloc   - zeroed array allocation
+#   mi_realloc  - reallocation entry
+#   mi_zalloc   - zeroed allocation
+targets:
+  functions:
+    - mi_malloc
+    - mi_free
+    - mi_calloc
+    - mi_realloc
+    - mi_zalloc

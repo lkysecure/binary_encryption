@@ -1,0 +1,13 @@
+# wbc PoC target selection (source-unmodified; consumed by the LLVM pass via
+# WBC_CONFIG, cross-validated by postlink). These Dhrystone benchmark functions
+# are reachable from the measurement loop and remain out-of-line at -O2 (defined
+# in dhry_2.c, called cross-TU from dhry_1.c, so not inlined away). Proc_1..5 are
+# inlined into main at -O2 and are intentionally omitted (see wbc/README.md, H1).
+targets:
+  functions:
+    - Proc_6
+    - Proc_7
+    - Proc_8
+    - Func_1
+    - Func_2
+    - Func_3

@@ -1,0 +1,16 @@
+# wbc corpus target: tinycc (TinyCC), test exe `tcc`. Source UNMODIFIED.
+# Out-of-line ST_FUNC code-generation / expression-parser functions in tccgen.c
+# (part of libtcc.a), verified global (T) via nm of the orig tcc, and all
+# exercised when tcc compiles+runs a C file (-run):
+#   gen_op     - binary operator code generation
+#   gexpr      - full expression parser
+#   expr_const - constant-expression evaluation
+#   vstore     - store value on the vstack
+#   unary      - unary expression parser
+targets:
+  functions:
+    - gen_op
+    - gexpr
+    - expr_const
+    - vstore
+    - unary

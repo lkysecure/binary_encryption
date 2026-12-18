@@ -1,0 +1,19 @@
+# wbc corpus target: jq (jqlang/jq), the `jq` CLI (statically links libjq).
+# Source UNMODIFIED; built WITHOUT oniguruma (regex builtins unavailable) because
+# the vendor/oniguruma submodule is unfetched and there is no network.
+# Core libjq functions, out-of-line at -O2 (verified via nm) and all exercised by
+# a simple `.a|add` filter over a JSON object:
+#   jv_parse_sized  - JSON value parser (input text -> jv)
+#   jq_compile_args - compile the jq program (bytecode) with args
+#   jq_next         - the bytecode execution loop (produces each result)
+#   jv_number_value - extract C double from a jv number (used by `add`)
+#   jv_dump         - serialize a jv result for output
+#   jv_dump_term    - recursive serializer core (called by jv_dump)
+targets:
+  functions:
+    - jv_parse_sized
+    - jq_compile_args
+    - jq_next
+    - jv_number_value
+    - jv_dump
+    - jv_dump_term

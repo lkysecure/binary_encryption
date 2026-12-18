@@ -1,0 +1,17 @@
+# wbc corpus target: toybox (landley/toybox) multicall ELF. Source UNMODIFIED.
+# Command "mains" + core helpers that stay out-of-line at -Os (defconfig, verified
+# via nm on a plain clang build) and are each exercised by the functional golden:
+#   md5sum_main  - md5sum/sha1sum (OLDTOY alias) command entry
+#   do_hash      - hash output helper used by md5sum_main
+#   hash_by_name - digest selection helper used by md5sum_main
+#   wc_main      - wc command entry
+#   sort_main    - sort command entry
+#   cksum_main   - cksum command entry
+targets:
+  functions:
+    - md5sum_main
+    - do_hash
+    - hash_by_name
+    - wc_main
+    - sort_main
+    - cksum_main

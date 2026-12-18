@@ -1,0 +1,20 @@
+# wbc corpus target: lz4 (lz4/lz4) CLI, which statically links liblz4. Source UNMODIFIED.
+# Frame-API functions, out-of-line at -O2 (verified via nm) and all confirmed
+# EXERCISED at runtime (gdb breakpoints) by a `lz4 -9` compress + `lz4 -d` decompress
+# round-trip through the CLI. The block-level public wrappers (LZ4_decompress_safe,
+# LZ4_compress_HC_*) are NOT reached — the frame code calls static internals — so the
+# exercised frame API drivers are chosen instead:
+#   LZ4F_compressUpdate          - compression driver (streaming block append)
+#   LZ4F_compressEnd             - compression finalize (footer + content checksum)
+#   LZ4F_decompress              - decompression driver (called per block)
+#   LZ4_XXH32                    - frame content checksum (both compress & decompress)
+#   LZ4F_createCompressionContext   - compressor lifecycle (compress path)
+#   LZ4F_createDecompressionContext - decompressor lifecycle (decompress path)
+targets:
+  functions:
+    - LZ4F_compressUpdate
+    - LZ4F_compressEnd
+    - LZ4F_decompress
+    - LZ4_XXH32
+    - LZ4F_createCompressionContext
+    - LZ4F_createDecompressionContext

@@ -1,0 +1,48 @@
+# Build outputs
+build/
+cmake-build-*/
+*.o
+*.obj
+*.a
+*.so
+*.so.*
+*.elf
+
+# Protected / intermediate binaries
+*.marked
+*.protected
+tests/Dhrystone/Dhrystone
+wbc/**/build/
+
+# Generated keys / secrets (PoC: AES keys must never be committed)
+*.key
+*.pem
+secrets/
+wbc/**/*.key
+
+# LLVM / CMake
+CMakeCache.txt
+CMakeFiles/
+compile_commands.json
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+wbc/.venv/
+wbc/pass/build/
+wbc/build/
+*.prot
+__pycache__/
+
+# Corpus OSS sources (downloaded, untracked) — moved under tests/
+tests/cJSON/
+tests/jq/
+tests/lua/
+tests/lz4/
+tests/mimalloc/
+tests/sqlite/
+tests/tinycc/
+tests/toybox/
+tests/zlib/

@@ -1,0 +1,17 @@
+# wbc corpus target: lua (lua/lua mirror). Source UNMODIFIED.
+# Core interpreter functions that remain out-of-line at -O2 (verified via nm on a
+# plain clang -O2 build) and are exercised when running any Lua script:
+#   luaV_execute  - the bytecode VM dispatch loop (heart of the interpreter)
+#   luaD_precall  - function call setup
+#   luaD_poscall  - function return handling
+#   luaH_get      - table lookup
+#   luaS_newlstr  - string interning
+#   lua_pcallk    - protected call entry (public API, used by the lua CLI)
+targets:
+  functions:
+    - luaV_execute
+    - luaD_precall
+    - luaD_poscall
+    - luaH_get
+    - luaS_newlstr
+    - lua_pcallk

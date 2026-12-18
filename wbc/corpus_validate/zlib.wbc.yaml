@@ -1,0 +1,17 @@
+# wbc corpus target: zlib (madler/zlib), test exe minigzipstatic. Source UNMODIFIED.
+# Core codec functions, out-of-line at -O2 (verified via nm) and all exercised by
+# a gzip compress+decompress round-trip through minigzip:
+#   deflate       - compression core
+#   inflate       - decompression core
+#   deflateEnd    - compressor teardown
+#   inflateEnd    - decompressor teardown
+#   inflate_table - huffman table construction (called during inflate)
+#   crc32         - gzip integrity checksum
+targets:
+  functions:
+    - deflate
+    - inflate
+    - deflateEnd
+    - inflateEnd
+    - inflate_table
+    - crc32
